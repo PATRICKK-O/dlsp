@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navy L&D Platform - Manage Courses</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(10, 31, 68, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo i {
+            color: #4dabf7;
+            font-size: 28px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(77, 171, 247, 0.2);
+            color: #4dabf7;
+        }
+        
+        /* User Profile (Admin) */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #f59e0b, #fbbf24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #0a1f44;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .page-header .subtitle {
+            color: #666;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .add-course-btn {
+            background: linear-gradient(45deg, #0a1f44, #4dabf7);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-course-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 171, 247, 0.4);
+        }
+
+        /* Course Management Table */
+        .course-table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0a1f44;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .course-table th,
+        .course-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .course-table th {
+            background-color: #f8fafc;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-table tr:hover {
+            background-color: #fcfdff;
+        }
+        
+        .course-title {
+            font-weight: 600;
+            color: #0a1f44;
+        }
+
+        .course-category {
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .course-status-admin {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-draft {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .status-published {
+            background: #d1edff;
+            color: #0c63e4;
+        }
+        
+        .status-archived {
+            background: #ffe5e5;
+            color: #c43838;
+        }
+
+        .course-actions-admin {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #667eea;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        
+        .action-icon-btn:hover {
+            color: #4dabf7;
+        }
+        
+        .edit-btn {
+            color: #4dabf7;
+        }
+
+        .delete-btn {
+            color: #ef4444;
+        }
+        
+        .view-btn {
+            color: #10b981;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .page-link {
+            padding: 8px 12px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background: #4dabf7;
+            color: white;
+            border-color: #4dabf7;
+        }
+
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+            
+            .course-table-container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            .course-table {
+                min-width: 600px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header,
+        .course-table-container {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .page-header {
+            animation-delay: 0.1s;
+        }
+
+        .course-table-container {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                XYZ L&D Platform
+            </div>
+            <ul>
+                <li><a href="{% url 'manage_courses' %}" class="active"><i class="fas fa-book-open"></i> Courses</a></li>
+                <li><a href="{% url 'manage_learners' %}"><i class="fas fa-book-open"></i> Learners</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="page-header">
+            <div>
+                <h1>Course Management</h1>
+                <p class="subtitle">Create, edit, and archive learning courses for the platform.</p>
+            </div>
+            <a href="#" class="add-course-btn">
+                <i class="fas fa-plus"></i>
+                Add New Course
+            </a>
+        </div>
+
+        <div class="course-table-container">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i>
+                All Courses
+            </h2>
+            
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Course Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Modules</th>
+                        <th>Enrolled</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="course-title">Cybersecurity Fundamentals</div>
+                            <div class="course-category">Security</div>
+                        </td>
+                        <td>Security</td>
+                        <td><span class="course-status-admin status-published">Published</span></td>
+                        <td>20</td>
+                        <td>125</td>
+                        <td class="course-actions-admin">
+                            <a href="#" class="action-icon-btn edit-btn" title="Edit Course"><i class="fas fa-edit"></i></a>
+                            <a href="#" class="action-icon-btn view-btn" title="View Details"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn delete-btn" title="Delete Course"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div class="course-title">Advanced Networking for Naval Systems</div>
+                            <div class="course-category">Technology</div>
+                        </td>
+                        <td>Technology</td>
+                        <td><span class="course-status-admin status-published">Published</span></td>
+                        <td>15</td>
+                        <td>150</td>
+                        <td class="course-actions-admin">
+                            <a href="#" class="action-icon-btn edit-btn" title="Edit Course"><i class="fas fa-edit"></i></a>
+                            <a href="#" class="action-icon-btn view-btn" title="View Details"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn delete-btn" title="Delete Course"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="course-title">Naval Leadership Excellence</div>
+                            <div class="course-category">Leadership</div>
+                        </td>
+                        <td>Leadership</td>
+                        <td><span class="course-status-admin status-archived">Archived</span></td>
+                        <td>20</td>
+                        <td>95</td>
+                        <td class="course-actions-admin">
+                            <a href="#" class="action-icon-btn edit-btn" title="Edit Course"><i class="fas fa-edit"></i></a>
+                            <a href="#" class="action-icon-btn view-btn" title="View Details"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn delete-btn" title="Delete Course"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="course-title">Cloud Computing & Maritime Operations</div>
+                            <div class="course-category">Technology</div>
+                        </td>
+                        <td>Technology</td>
+                        <td><span class="course-status-admin status-published">Published</span></td>
+                        <td>12</td>
+                        <td>110</td>
+                        <td class="course-actions-admin">
+                            <a href="#" class="action-icon-btn edit-btn" title="Edit Course"><i class="fas fa-edit"></i></a>
+                            <a href="#" class="action-icon-btn view-btn" title="View Details"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn delete-btn" title="Delete Course"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="course-title">Maritime Law & Regulations</div>
+                            <div class="course-category">Compliance</div>
+                        </td>
+                        <td>Compliance</td>
+                        <td><span class="course-status-admin status-draft">Draft</span></td>
+                        <td>12</td>
+                        <td>0</td>
+                        <td class="course-actions-admin">
+                            <a href="#" class="action-icon-btn edit-btn" title="Edit Course"><i class="fas fa-edit"></i></a>
+                            <a href="#" class="action-icon-btn view-btn" title="View Details"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn delete-btn" title="Delete Course"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    
+                    </tbody>
+            </table>
+            
+            <div class="pagination">
+                <a href="#" class="page-link disabled"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+            
+        </div>
+        
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navy L&D Platform - Manage Learners</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(10, 31, 68, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo i {
+            color: #4dabf7;
+            font-size: 28px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(77, 171, 247, 0.2);
+            color: #4dabf7;
+        }
+        
+        /* User Profile (Admin) */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #f59e0b, #fbbf24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #0a1f44;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .page-header .subtitle {
+            color: #666;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .add-learner-btn {
+            background: linear-gradient(45deg, #0a1f44, #4dabf7);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-learner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 171, 247, 0.4);
+        }
+
+        /* Learner Management Table */
+        .learner-table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0a1f44;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .learner-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .learner-table th,
+        .learner-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .learner-table th {
+            background-color: #f8fafc;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .learner-table tr:hover {
+            background-color: #fcfdff;
+        }
+        
+        .learner-name {
+            font-weight: 600;
+            color: #0a1f44;
+        }
+
+        .learner-email {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .learner-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d1edff;
+            color: #0c63e4;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        
+        .learner-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #667eea;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        
+        .action-icon-btn:hover {
+            color: #4dabf7;
+        }
+        
+        .view-btn {
+            color: #10b981;
+        }
+
+        .remove-btn {
+            color: #ef4444;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .page-link {
+            padding: 8px 12px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background: #4dabf7;
+            color: white;
+            border-color: #4dabf7;
+        }
+
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+            
+            .learner-table-container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            .learner-table {
+                min-width: 600px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header,
+        .learner-table-container {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .page-header {
+            animation-delay: 0.1s;
+        }
+
+        .learner-table-container {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                XYZ L&D Platform
+            </div>
+            <ul>
+                <li><a href="{% url 'manage_courses' %}"><i class="fas fa-book-open"></i> Courses</a></li>
+                <li><a href="{% url 'manage_learners' %}" class="active"><i class="fas fa-book-open"></i> Learners</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="page-header">
+            <div>
+                <h1>Learner Management</h1>
+                <p class="subtitle">View and manage all registered learners and their enrollment status.</p>
+            </div>
+            <a href="#" class="add-learner-btn">
+                <i class="fas fa-user-plus"></i>
+                Add New Learner
+            </a>
+        </div>
+
+        <div class="learner-table-container">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                All Learners
+            </h2>
+            
+            <table class="learner-table">
+                <thead>
+                    <tr>
+                        <th>Learner Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Courses Enrolled</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="learner-name">Ray Smith</div>
+                            <div class="learner-email">raysmith@gmail.com</div>
+                        </td>
+                        <td>raysmith@gmail.com</td>
+                        <td><span class="learner-status status-active">Active</span></td>
+                        <td>4</td>
+                        <td>2 days ago</td>
+                        <td class="learner-actions">
+                            <a href="#" class="action-icon-btn view-btn" title="View Profile"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn remove-btn" title="Remove Learner"><i class="fas fa-user-minus"></i></button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div class="learner-name">Jane Smith</div>
+                            <div class="learner-email">janesmithgmail.com</div>
+                        </td>
+                        <td>janesmithgmail.com</td>
+                        <td><span class="learner-status status-active">Active</span></td>
+                        <td>7</td>
+                        <td>5 hours ago</td>
+                        <td class="learner-actions">
+                            <a href="#" class="action-icon-btn view-btn" title="View Profile"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn remove-btn" title="Remove Learner"><i class="fas fa-user-minus"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="learner-name">Michael Brown</div>
+                            <div class="learner-email">mbrowngmail.com</div>
+                        </td>
+                        <td>mbrowngmail.com</td>
+                        <td><span class="learner-status status-inactive">Inactive</span></td>
+                        <td>2</td>
+                        <td>2 months ago</td>
+                        <td class="learner-actions">
+                            <a href="#" class="action-icon-btn view-btn" title="View Profile"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn remove-btn" title="Remove Learner"><i class="fas fa-user-minus"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="learner-name">Emily White</div>
+                            <div class="learner-email">ewhite@gmail.com</div>
+                        </td>
+                        <td>ewhite@gmail.com</td>
+                        <td><span class="learner-status status-active">Active</span></td>
+                        <td>5</td>
+                        <td>1 day ago</td>
+                        <td class="learner-actions">
+                            <a href="#" class="action-icon-btn view-btn" title="View Profile"><i class="fas fa-eye"></i></a>
+                            <button class="action-icon-btn remove-btn" title="Remove Learner"><i class="fas fa-user-minus"></i></button>
+                        </td>
+                    </tr>
+                    
+                    </tbody>
+            </table>
+            
+            <div class="pagination">
+                <a href="#" class="page-link disabled"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+            
+        </div>
+        
+    </div>
+
+</body>
+</html>

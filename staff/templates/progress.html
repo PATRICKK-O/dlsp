@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navy L&D Platform - My Progress</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(10, 31, 68, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav .logo i {
+      color: #4dabf7;
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: rgba(77, 171, 247, 0.2);
+      color: #4dabf7;
+    }
+
+    /* User Profile */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+    }
+
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      background: linear-gradient(45deg, #4dabf7, #667eea);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+    }
+
+    /* Header Section */
+    .page-header {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+      font-size: 32px;
+      color: #0a1f44;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-header .subtitle {
+      color: #666;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .overall-stats {
+      display: flex;
+      gap: 30px;
+    }
+
+    .overall-stat {
+      text-align: center;
+    }
+
+    .overall-stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0a1f44;
+      display: block;
+    }
+
+    .overall-stat-label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* Progress Overview Cards */
+    .progress-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .overview-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overview-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(77, 171, 247, 0.1), rgba(102, 126, 234, 0.1));
+      border-radius: 50%;
+      transform: translate(40%, -40%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0a1f44;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, #4dabf7, #667eea);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .card-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0a1f44;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .trend-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .trend-up {
+      color: #10b981;
+    }
+
+    .trend-down {
+      color: #ef4444;
+    }
+
+    /* Charts Section */
+    .charts-section {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .chart-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a1f44;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Mock Chart Visualization */
+    .progress-chart {
+      height: 200px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: end;
+      gap: 15px;
+      height: 140px;
+    }
+
+    .chart-bar {
+      width: 30px;
+      background: linear-gradient(to top, #4dabf7, #667eea);
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      animation: growUp 1s ease-out;
+    }
+
+    .chart-bar:nth-child(1) { height: 60%; animation-delay: 0.1s; }
+    .chart-bar:nth-child(2) { height: 80%; animation-delay: 0.2s; }
+    .chart-bar:nth-child(3) { height: 45%; animation-delay: 0.3s; }
+    .chart-bar:nth-child(4) { height: 100%; animation-delay: 0.4s; }
+    .chart-bar:nth-child(5) { height: 70%; animation-delay: 0.5s; }
+    .chart-bar:nth-child(6) { height: 90%; animation-delay: 0.6s; }
+
+    @keyframes growUp {
+      from { height: 0; }
+    }
+
+    .pie-chart {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #4dabf7 0deg 108deg,
+        #667eea 108deg 216deg,
+        #e2e8f0 216deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .pie-center {
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0a1f44;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Course Progress Cards */
+    .course-progress-section {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #0a1f44;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-dropdown {
+      padding: 8px 15px;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      background: white;
+      color: #666;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .course-progress-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .course-progress-card {
+      border: 2px solid #f0f2f5;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .course-progress-card:hover {
+      border-color: #4dabf7;
+      box-shadow: 0 4px 15px rgba(77, 171, 247, 0.1);
+    }
+
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .course-info h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a1f44;
+      margin-bottom: 5px;
+    }
+
+    .course-category {
+      display: inline-block;
+      background: linear-gradient(45deg, #4dabf7, #667eea);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 15px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .course-status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-in-progress {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-completed {
+      background: #d1edff;
+      color: #0c63e4;
+    }
+
+    .status-assessment {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .progress-details {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .progress-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-bar-container {
+      background: #f0f2f5;
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4dabf7, #667eea);
+      border-radius: 10px;
+      position: relative;
+      transition: width 0.8s ease;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+
+    .circular-progress {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    .circular-progress svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .circular-progress-bg {
+      fill: none;
+      stroke: #f0f2f5;
+      stroke-width: 6;
+    }
+
+    .circular-progress-fill {
+      fill: none;
+      stroke: url(#gradient);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 188.5;
+      animation: fillCircle 1s ease-out forwards;
+    }
+
+    .circular-progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+      font-weight: 600;
+      color: #0a1f44;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(45deg, #0a1f44, #4dabf7);
+      color: white;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(77, 171, 247, 0.4);
+    }
+
+    .secondary-btn {
+      background: white;
+      color: #666;
+      border: 1px solid #e1e5e9;
+    }
+
+    .secondary-btn:hover {
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* Achievements Section */
+    .achievements-section {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .achievement-card {
+      text-align: center;
+      padding: 20px;
+      border: 2px solid #f0f2f5;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .achievement-card:hover {
+      border-color: #4dabf7;
+      transform: translateY(-2px);
+    }
+
+    .achievement-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, #fbbf24, #f59e0b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 20px;
+      color: white;
+    }
+
+    .achievement-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0a1f44;
+      margin-bottom: 8px;
+    }
+
+    .achievement-desc {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .achievement-date {
+      font-size: 11px;
+      color: #999;
+      margin-top: 8px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      .main-content {
+        padding: 20px 15px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .overall-stats {
+        justify-content: space-around;
+        width: 100%;
+      }
+
+      .charts-section {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-details {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    /* Animations */
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes fillCircle {
+      to { stroke-dashoffset: 75.4; }
+    }
+
+    .overview-card,
+    .course-progress-card {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .overview-card:nth-child(1) { animation-delay: 0.1s; }
+    .overview-card:nth-child(2) { animation-delay: 0.2s; }
+    .overview-card:nth-child(3) { animation-delay: 0.3s; }
+    .overview-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        XYZ L&D Platform
+      </div>
+      <ul>
+        <li><a href="{% url 'courses' %}"><i class="fas fa-book-open"></i> Courses</a></li>
+        <li><a href="{% url 'mycourses' %}"><i class="fas fa-user-graduate"></i> My Courses</a></li>
+        <li><a href="{% url 'progress' %}" class="active"><i class="fas fa-chart-line"></i> Progress</a></li>
+      </ul>
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <span>Ray Smith</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-content">
+        <div>
+          <h1>Learning Progress Dashboard</h1>
+          <p class="subtitle">Track your learning achievements and monitor skill development</p>
+        </div>
+        <div class="overall-stats">
+          <div class="overall-stat">
+            <span class="overall-stat-number">68%</span>
+            <span class="overall-stat-label">Overall Progress</span>
+          </div>
+          <div class="overall-stat">
+            <span class="overall-stat-number">42h</span>
+            <span class="overall-stat-label">Study Time</span>
+          </div>
+          <div class="overall-stat">
+            <span class="overall-stat-number">5</span>
+            <span class="overall-stat-label">Certificates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Overview Cards -->
+    <div class="progress-overview">
+      
+      <div class="overview-card">
+        <div class="card-header">
+          <h3 class="card-title">Courses Completed</h3>
+          <div class="card-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+        </div>
+        <div class="card-value">3</div>
+        <div class="card-description">Out of 6 enrolled courses</div>
+        <div class="trend-indicator trend-up">
+          <i class="fas fa-arrow-up"></i>
+          <span>+1 this month</span>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="card-header">
+          <h3 class="card-title">Average Score</h3>
+          <div class="card-icon">
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="card-value">87%</div>
+        <div class="card-description">Across all assessments</div>
+        <div class="trend-indicator trend-up">
+          <i class="fas fa-arrow-up"></i>
+          <span>+5% improvement</span>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="card-header">
+          <h3 class="card-title">Study Streak</h3>
+          <div class="card-icon">
+            <i class="fas fa-fire"></i>
+          </div>
+        </div>
+        <div class="card-value">12</div>
+        <div class="card-description">Consecutive days</div>
+        <div class="trend-indicator trend-up">
+          <i class="fas fa-arrow-up"></i>
+          <span>Personal best!</span>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="card-header">
+          <h3 class="card-title">Weekly Hours</h3>
+          <div class="card-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+        </div>
+        <div class="card-value">8.5h</div>
+        <div class="card-description">This week's study time</div>
+        <div class="trend-indicator trend-down">
+          <i class="fas fa-arrow-down"></i>
+          <span>-2h from last week</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+      
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <i class="fas fa-chart-bar"></i>
+          Weekly Study Progress
+        </h3>
+        <div class="progress-chart">
+          <div class="chart-bars">
+            <div class="chart-bar"></div>
+            <div class="chart-bar"></div>
+            <div class="chart-bar"></div>
+            <div class="chart-bar"></div>
+            <div class="chart-bar"></div>
+            <div class="chart-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <i class="fas fa-chart-pie"></i>
+          Course Distribution
+        </h3>
+        <div class="pie-chart">
+          <div class="pie-center">60%</div>
+          <svg>
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#4dabf7;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4dabf7;"></div>
+            <span>Completed (50%)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #667eea;"></div>
+            <span>In Progress (30%)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #e2e8f0;"></div>
+            <span>Not Started (20%)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Course Progress Section -->
+    <div class="course-progress-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-tasks"></i>
+          Individual Course Progress
+        </h2>
+      </div>
+
+      <div class="course-progress-grid">
+        
+        <!-- Course 1 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Cybersecurity Fundamentals</h4>
+              <div class="course-category">Security</div>
+            </div>
+            <div class="course-status status-in-progress">Assessment Ready</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 85%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>17/20 modules completed</span>
+                <span>85%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 28.3;"></circle>
+                <defs>
+                  <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#4dabf7;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="circular-progress-text">85%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-clipboard-check"></i>
+              Take Assessment
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-eye"></i>
+              View Details
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Advanced Networking for Naval Systems</h4>
+              <div class="course-category">Technology</div>
+            </div>
+            <div class="course-status status-completed">Completed</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>15/15 modules completed</span>
+                <span>100%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 0;"></circle>
+              </svg>
+              <div class="circular-progress-text">100%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-download"></i>
+              Download Certificate
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-chart-line"></i>
+              View Results
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Naval Leadership Excellence</h4>
+              <div class="course-category">Leadership</div>
+            </div>
+            <div class="course-status status-in-progress">In Progress</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 45%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>9/20 modules completed</span>
+                <span>45%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 103.7;"></circle>
+              </svg>
+              <div class="circular-progress-text">45%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-play"></i>
+              Continue Learning
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-users"></i>
+              Group Discussion
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Cloud Computing & Maritime Operations</h4>
+              <div class="course-category">Technology</div>
+            </div>
+            <div class="course-status status-completed">Completed</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>12/12 modules completed</span>
+                <span>100%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 0;"></circle>
+              </svg>
+              <div class="circular-progress-text">100%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-certificate"></i>
+              View Certificate
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-redo"></i>
+              Retake Course
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Maritime Safety & Emergency Response</h4>
+              <div class="course-category">Operations</div>
+            </div>
+            <div class="course-status status-assessment">Pending Assessment</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>8/8 modules completed</span>
+                <span>100%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 0;"></circle>
+              </svg>
+              <div class="circular-progress-text">100%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-clipboard-check"></i>
+              Take Final Exam
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-book"></i>
+              Review Materials
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 6 -->
+        <div class="course-progress-card">
+          <div class="course-header">
+            <div class="course-info">
+              <h4>Maritime Law & Regulations</h4>
+              <div class="course-category">Compliance</div>
+            </div>
+            <div class="course-status status-in-progress">In Progress</div>
+          </div>
+          
+          <div class="progress-details">
+            <div class="progress-info">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 25%;"></div>
+              </div>
+              <div class="progress-text">
+                <span>3/12 modules completed</span>
+                <span>25%</span>
+              </div>
+            </div>
+            
+            <div class="circular-progress">
+              <svg>
+                <circle class="circular-progress-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="circular-progress-fill" cx="30" cy="30" r="26" style="stroke-dashoffset: 141.4;"></circle>
+              </svg>
+              <div class="circular-progress-text">25%</div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <a href="#" class="action-btn primary-btn">
+              <i class="fas fa-play"></i>
+              Continue Course
+            </a>
+            <a href="#" class="action-btn secondary-btn">
+              <i class="fas fa-book-open"></i>
+              Study Resources
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Achievements Section -->
+    <div class="achievements-section">
+      <h2 class="section-title">
+        <i class="fas fa-trophy"></i>
+        Recent Achievements
+      </h2>
+      
+      <div class="achievements-grid">
+        
+        <div class="achievement-card">
+          <div class="achievement-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <div class="achievement-title">First Certificate</div>
+          <div class="achievement-desc">Completed your first course with distinction</div>
+          <div class="achievement-date">Nov 15, 2024</div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon">
+            <i class="fas fa-fire"></i>
+          </div>
+          <div class="achievement-title">Study Streak</div>
+          <div class="achievement-desc">12 consecutive days of learning</div>
+          <div class="achievement-date">Dec 6, 2024</div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="achievement-title">High Achiever</div>
+          <div class="achievement-desc">Scored 95% on Advanced Networking exam</div>
+          <div class="achievement-date">Nov 28, 2024</div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="achievement-title">Team Player</div>
+          <div class="achievement-desc">Active participation in group discussions</div>
+          <div class="achievement-date">Dec 2, 2024</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
